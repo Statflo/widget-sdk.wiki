@@ -1,12 +1,3 @@
-# Table of contents
-1. [Quick Start](#quick-start)
-2. [Managing State](#managing-state)
-    - [Sending state updates](#sending-state-updates)
-    - [Receiving state updates](#receiving-state-updates)
-3. [Third Example](#third-example)
-4. [Fourth Example](#fourth-examplehttpwwwfourthexamplecom)
-
-
 ## Quick start
 
 ```
