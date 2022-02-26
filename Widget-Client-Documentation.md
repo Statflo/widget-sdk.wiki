@@ -19,17 +19,17 @@ Initialization mandatory properties:
 
 ## Methods
 
-### `setState(property, value)`
-Updates the state of the widget by setting the property to equal the value. Syncs local widget state with remote container state, triggering all downstream callbacks for the container's state subscribers as well. 
+### `setState()`
+`setState(property, value)` : Updates the state of the widget by setting the property to equal the value. Syncs local widget state with remote container state, triggering all downstream callbacks for the container's state subscribers as well. 
 
-### `post(eventName, value)`
-Posts an event to the container with `eventName` and `value`
+### `post()`
+`post(eventName, value)` : Posts an event to the container with `eventName` and `value`
 
-### `postForward(eventName, value, recipientId)`
-Method for posting an event to another widget where `id = recipientId`. The container, upon receiving this event, will trigger a `post` to the designated `recipientId` and event with the name `eventName` and payload `value`.
+### `postForward()`
+`postForward(eventName, value, recipientId)` : Method for posting an event to another widget where `id = recipientId`. The container, upon receiving this event, will trigger a `post` to the designated `recipientId` and event with the name `eventName` and payload `value`.
 
-### `.on(eventName, callback)`
-A method to subscribe a callback to the designated event name. Note that this function can also subscribe to event methods such as `containerMethods.setState`.
+### `.on()`
+`.on(eventName, callback)` : A method to subscribe a callback to the designated event name. Note that this function can also subscribe to event methods such as `containerMethods.setState`.
 
 ## Managing state
 - A widget's state can be modified by invoking the `client.setState()`. 
