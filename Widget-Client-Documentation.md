@@ -17,6 +17,19 @@ Initialization mandatory properties:
   - For server-side rendered JS, a synthetic window can be used to build successfully such as the [domino](https://www.npmjs.com/package/domino) NPM package.
 - `createWidgetState` is a function that takes the widget id and returns an object with all the initial properties of the widget state.
 
+## Methods
+
+### `setState(property, value)`
+Updates the state of the widget by setting the property to equal the value. Syncs local widget state with remote container state, triggering all downstream callbacks for the container's state subscribers as well. 
+
+### `post(eventName, value)`
+Posts an event to the container with `eventName` and `value`
+
+### `postForward(eventName, value, recipientId)`
+Method for posting an event to another widget where `id = recipientId`. The container, upon receiving this event, will trigger a `post` to the designated `recipientId` and event with the name `eventName` and payload `value`.
+
+### `.on(eventName, callback)`
+A method to subscribe a callback to the designated event name. Note that this function can also subscribe to event methods such as `containerMethods.setState`.
 
 ## Managing state
 - A widget's state can be modified by invoking the `client.setState()`. 
@@ -38,3 +51,16 @@ client.on(ContainerMethods.setState, (e) => {
   ... 
 });
 ```
+
+## Managing events
+- Widgets can send events to the container that don't result in stateful updates. 
+- This can be accomplished via the `client.post()` method.
+
+
+### Sending events
+`client.post("myEventName", "myEventPayload")`
+
+This will trigger any functions within the container client that are subscribed to `"myEventName"` 
+
+### Receiving events
+`client.on("containerEventName", (e) => { ... })`
