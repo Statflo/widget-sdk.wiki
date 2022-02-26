@@ -25,7 +25,7 @@ Initialization mandatory properties:
 ## Managing state
 - A widget's state can be modified by invoking the `client.setState()`. 
 - One property can be changed at a time
-  - For example in order to store `"myValue"` into the property `"myProp"` one would execute `client.setState("myProp", "myValue")`.
+  - For example in order to store `"myValue"` into the property `"myProp"` one would execute `client.setState("widgetId", "myProp", "myValue")`.
 - Widget state updates propagate to the container, and subscribers to the container's state as well. _**See container receiving state updates for more info.**_
 
 ### Sending state updates
